@@ -1,0 +1,108 @@
+{
+  "site": {
+    "domain": "tenniscalendar.live",
+    "name": "Tennis Calendar",
+    "buy_me_a_coffee_url": "https://buymeacoffee.com/YOUR_USERNAME"
+  },
+  "calendars": [
+    {
+      "id": "grand-slams",
+      "name": "Grand Slams",
+      "calname": "Tennis · Grand Slams",
+      "tagline": "The four majors",
+      "description": "Australian Open, Roland-Garros, Wimbledon and the US Open, one all-day event per tournament.",
+      "accent": "slam",
+      "events": [
+        {
+          "id": "australian-open-2027",
+          "name": "Australian Open",
+          "short": "AO",
+          "city": "Melbourne",
+          "venue": "Melbourne Park, Melbourne, Australia",
+          "surface": "Hard",
+          "start": "2027-01-17",
+          "end": "2027-01-31",
+          "url": "https://ausopen.com",
+          "status": "confirmed"
+        },
+        {
+          "id": "roland-garros-2027",
+          "name": "Roland-Garros",
+          "short": "RG",
+          "city": "Paris",
+          "venue": "Stade Roland-Garros, Paris, France",
+          "surface": "Clay",
+          "start": "2027-05-23",
+          "end": "2027-06-06",
+          "url": "https://www.rolandgarros.com",
+          "status": "confirmed"
+        },
+        {
+          "id": "wimbledon-2027",
+          "name": "Wimbledon",
+          "short": "W",
+          "city": "London",
+          "venue": "All England Lawn Tennis Club, London, UK",
+          "surface": "Grass",
+          "start": "2027-06-28",
+          "end": "2027-07-11",
+          "url": "https://www.wimbledon.com",
+          "status": "confirmed"
+        },
+        {
+          "id": "us-open-2027",
+          "name": "US Open",
+          "short": "US",
+          "city": "New York",
+          "venue": "USTA Billie Jean King National Tennis Center, New York, USA",
+          "surface": "Hard",
+          "start": "2027-08-29",
+          "end": "2027-09-12",
+          "url": "https://www.usopen.org",
+          "status": "confirmed"
+        }
+      ]
+    },
+    {
+      "id": "atp-masters-1000",
+      "name": "ATP Masters 1000",
+      "calname": "Tennis · ATP Masters 1000",
+      "tagline": "The men's top tier below the majors",
+      "description": "All nine ATP Masters 1000 tournaments, from Indian Wells to Paris.",
+      "accent": "atp",
+      "label": "ATP 1000",
+      "events": [
+        { "id": "atp-indian-wells-2027", "name": "BNP Paribas Open", "short": "IW", "city": "Indian Wells", "venue": "Indian Wells Tennis Garden, Indian Wells, USA", "surface": "Hard", "start": "2027-03-03", "end": "2027-03-14", "url": "https://bnpparibasopen.com", "status": "provisional" },
+        { "id": "atp-miami-2027", "name": "Miami Open", "short": "MIA", "city": "Miami", "venue": "Hard Rock Stadium, Miami Gardens, USA", "surface": "Hard", "start": "2027-03-17", "end": "2027-03-28", "url": "https://www.miamiopen.com", "status": "provisional" },
+        { "id": "atp-monte-carlo-2027", "name": "Rolex Monte-Carlo Masters", "short": "MC", "city": "Monte-Carlo", "venue": "Monte-Carlo Country Club, Roquebrune-Cap-Martin, France", "surface": "Clay", "start": "2027-04-04", "end": "2027-04-11", "url": "https://montecarlotennismasters.com", "status": "provisional" },
+        { "id": "atp-madrid-2027", "name": "Mutua Madrid Open", "short": "MAD", "city": "Madrid", "venue": "Caja Mágica, Madrid, Spain", "surface": "Clay", "start": "2027-04-21", "end": "2027-05-02", "url": "https://mutuamadridopen.com", "status": "provisional" },
+        { "id": "atp-rome-2027", "name": "Internazionali BNL d'Italia", "short": "ROM", "city": "Rome", "venue": "Foro Italico, Rome, Italy", "surface": "Clay", "start": "2027-05-05", "end": "2027-05-16", "url": "https://www.internazionalibnlditalia.com", "status": "provisional" },
+        { "id": "atp-canada-2027", "name": "National Bank Open", "short": "CAN", "city": "Toronto", "venue": "Sobeys Stadium, Toronto, Canada", "surface": "Hard", "start": "2027-08-01", "end": "2027-08-12", "url": "https://nationalbankopen.com", "status": "provisional" },
+        { "id": "atp-cincinnati-2027", "name": "Cincinnati Open", "short": "CIN", "city": "Cincinnati", "venue": "Lindner Family Tennis Center, Mason, USA", "surface": "Hard", "start": "2027-08-12", "end": "2027-08-23", "url": "https://www.cincinnatiopen.com", "status": "provisional" },
+        { "id": "atp-shanghai-2027", "name": "Rolex Shanghai Masters", "short": "SH", "city": "Shanghai", "venue": "Qizhong Forest Sports City Arena, Shanghai, China", "surface": "Hard", "start": "2027-10-06", "end": "2027-10-17", "url": "https://www.rolexshanghaimasters.com", "status": "provisional" },
+        { "id": "atp-paris-2027", "name": "Rolex Paris Masters", "short": "PAR", "city": "Paris", "venue": "Paris La Défense Arena, Nanterre, France", "surface": "Indoor hard", "start": "2027-11-01", "end": "2027-11-07", "url": "https://www.rolexparismasters.com", "status": "provisional" }
+      ]
+    },
+    {
+      "id": "wta-1000",
+      "name": "WTA 1000",
+      "calname": "Tennis · WTA 1000",
+      "tagline": "The women's top tier below the majors",
+      "description": "All ten WTA 1000 tournaments, from Doha to Wuhan.",
+      "accent": "wta",
+      "label": "WTA 1000",
+      "events": [
+        { "id": "wta-doha-2027", "name": "Qatar TotalEnergies Open", "short": "DOH", "city": "Doha", "venue": "Khalifa International Tennis Complex, Doha, Qatar", "surface": "Hard", "start": "2027-02-07", "end": "2027-02-13", "url": "https://www.qatartennis.org", "status": "provisional" },
+        { "id": "wta-dubai-2027", "name": "Dubai Duty Free Tennis Championships", "short": "DXB", "city": "Dubai", "venue": "Dubai Duty Free Tennis Stadium, Dubai, UAE", "surface": "Hard", "start": "2027-02-14", "end": "2027-02-20", "url": "https://www.dubaidutyfreetennischampionships.com", "status": "provisional" },
+        { "id": "wta-indian-wells-2027", "name": "BNP Paribas Open", "short": "IW", "city": "Indian Wells", "venue": "Indian Wells Tennis Garden, Indian Wells, USA", "surface": "Hard", "start": "2027-03-03", "end": "2027-03-14", "url": "https://bnpparibasopen.com", "status": "provisional" },
+        { "id": "wta-miami-2027", "name": "Miami Open", "short": "MIA", "city": "Miami", "venue": "Hard Rock Stadium, Miami Gardens, USA", "surface": "Hard", "start": "2027-03-16", "end": "2027-03-28", "url": "https://www.miamiopen.com", "status": "provisional" },
+        { "id": "wta-madrid-2027", "name": "Mutua Madrid Open", "short": "MAD", "city": "Madrid", "venue": "Caja Mágica, Madrid, Spain", "surface": "Clay", "start": "2027-04-20", "end": "2027-05-02", "url": "https://mutuamadridopen.com", "status": "provisional" },
+        { "id": "wta-rome-2027", "name": "Internazionali BNL d'Italia", "short": "ROM", "city": "Rome", "venue": "Foro Italico, Rome, Italy", "surface": "Clay", "start": "2027-05-04", "end": "2027-05-16", "url": "https://www.internazionalibnlditalia.com", "status": "provisional" },
+        { "id": "wta-canada-2027", "name": "National Bank Open", "short": "CAN", "city": "Montréal", "venue": "IGA Stadium, Montréal, Canada", "surface": "Hard", "start": "2027-08-01", "end": "2027-08-12", "url": "https://nationalbankopen.com", "status": "provisional" },
+        { "id": "wta-cincinnati-2027", "name": "Cincinnati Open", "short": "CIN", "city": "Cincinnati", "venue": "Lindner Family Tennis Center, Mason, USA", "surface": "Hard", "start": "2027-08-12", "end": "2027-08-23", "url": "https://www.cincinnatiopen.com", "status": "provisional" },
+        { "id": "wta-beijing-2027", "name": "China Open", "short": "BEI", "city": "Beijing", "venue": "National Tennis Center, Beijing, China", "surface": "Hard", "start": "2027-09-29", "end": "2027-10-10", "url": "https://www.chinaopen.com", "status": "provisional" },
+        { "id": "wta-wuhan-2027", "name": "Wuhan Open", "short": "WUH", "city": "Wuhan", "venue": "Optics Valley International Tennis Center, Wuhan, China", "surface": "Hard", "start": "2027-10-11", "end": "2027-10-17", "url": "https://www.wuhanopentennis.com", "status": "provisional" }
+      ]
+    }
+  ]
+}

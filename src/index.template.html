@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tennis Calendar: ATP, WTA and Grand Slam dates for your calendar</title>
+  <meta name="description" content="Free tennis calendar feeds for 2027: the four Grand Slams, every ATP Masters 1000 and every WTA 1000. Add them to Apple Calendar, Google Calendar or Outlook in one tap.">
+  <link rel="canonical" href="https://{{DOMAIN}}/">
+  <meta property="og:title" content="Tennis Calendar">
+  <meta property="og:description" content="Grand Slams, ATP Masters 1000 and WTA 1000 dates, synced to your calendar.">
+  <meta property="og:url" content="https://{{DOMAIN}}/">
+  <meta name="theme-color" content="#14251b">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="wrap topbar__inner">
+      <a class="brand" href="/"><span class="brand__ball" aria-hidden="true"></span>tenniscalendar<span class="brand__tld">.live</span></a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="#feeds">Feeds</a>
+        <a href="#season">Season</a>
+        <a href="#setup">Setup</a>
+      </nav>
+      <a class="bmc bmc--small" href="{{BMC_URL}}" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="eyebrow">ATP · WTA · Grand Slams</p>
+          <h1>Never miss a <em>big week</em> of tennis.</h1>
+          <p class="lede">Pick the tours you follow and the tournament dates land in the calendar you already use, on your phone, laptop and watch. If a date moves, your calendar moves with it.</p>
+          <a class="hero__cta" href="#feeds">Choose your feeds ↓</a>
+        </div>
+        <aside class="nextup" aria-live="polite">
+          <p class="nextup__label" id="nextup-label">Next up</p>
+          <p class="nextup__name" id="nextup-name">—</p>
+          <p class="nextup__when" id="nextup-when"></p>
+          <div class="nextup__count"><span id="nextup-days">–</span><small id="nextup-unit">days</small></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap" id="feeds" aria-labelledby="feeds-title">
+      <h2 id="feeds-title" class="section-title">Three feeds. Take one or all.</h2>
+      <p class="section-sub">Each feed shows up as its own calendar, so you can give it a colour or switch it off without touching the others. {{TOTAL}} tournaments across the 2027 season.</p>
+      <div class="cards">{{CARDS}}
+      </div>
+    </section>
+
+    <section class="wrap" id="season" aria-labelledby="season-title">
+      <h2 id="season-title" class="section-title">2027 at a glance</h2>
+      <p class="section-sub">From the Australian summer to the indoor swing in Paris. Hover over a bar to see the dates.</p>
+      {{TIMELINE}}
+      <div class="schedules">{{SCHEDULES}}
+      </div>
+      <p class="note"><span class="tag tag--prov">TBC</span> These dates come from the tours' provisional schedules. If they change, subscribers get the update automatically.</p>
+    </section>
+
+    <section class="wrap" id="setup" aria-labelledby="setup-title">
+      <h2 id="setup-title" class="section-title">Adding a feed by hand</h2>
+      <p class="section-sub">The buttons above handle this for you. If your app asks for a link instead, copy a feed URL and follow the steps for your app.</p>
+      <div class="apps">
+        <div class="app">
+          <h3>iPhone &amp; iPad</h3>
+          <ol>
+            <li>Open <b>Settings → Apps → Calendar → Calendar Accounts</b>.</li>
+            <li>Tap <b>Add Account → Other → Add Subscribed Calendar</b>.</li>
+            <li>Paste the feed URL and tap <b>Next</b>, then <b>Save</b>.</li>
+          </ol>
+        </div>
+        <div class="app">
+          <h3>Mac</h3>
+          <ol>
+            <li>In Calendar, choose <b>File → New Calendar Subscription</b>.</li>
+            <li>Paste the feed URL and click <b>Subscribe</b>.</li>
+            <li>Set <b>Auto-refresh</b> to every day.</li>
+          </ol>
+        </div>
+        <div class="app">
+          <h3>Google Calendar</h3>
+          <ol>
+            <li>On a computer, open Google Calendar.</li>
+            <li>Next to <b>Other calendars</b>, click <b>+ → From URL</b>.</li>
+            <li>Paste the feed URL. It syncs to the Google Calendar app on your phone.</li>
+          </ol>
+        </div>
+        <div class="app">
+          <h3>Outlook</h3>
+          <ol>
+            <li>Go to <b>Add calendar → Subscribe from web</b>.</li>
+            <li>Paste the feed URL and give it a name.</li>
+            <li>Click <b>Import</b>.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="section-title">Questions</h2>
+      <details>
+        <summary>Are these the official dates?</summary>
+        <p>The Grand Slam dates are set. ATP and WTA 1000 dates come from the tours' published schedules and are marked TBC until they're final. When anything changes, the feed is updated.</p>
+      </details>
+      <details>
+        <summary>Will I get every match in my calendar?</summary>
+        <p>No, and that's on purpose. You get one entry per tournament covering the main draw, with the venue, surface and a link to the official site. Daily order of play is best checked on the tournament's own app.</p>
+      </details>
+      <details>
+        <summary>Can I get ATP 500s, the Finals or a single combined feed?</summary>
+        <p>Not yet, but they're on the list. If there's a feed you'd use, a coffee with a note is a good way to ask for it.</p>
+      </details>
+      <details>
+        <summary>My Google Calendar hasn't picked up a change</summary>
+        <p>Google refreshes subscribed calendars on its own schedule, sometimes only once a day or less. Apple Calendar and Outlook usually update within hours.</p>
+      </details>
+      <details>
+        <summary>How do I unsubscribe?</summary>
+        <p>Delete the calendar from your app. Its name starts with "Tennis ·". There's no account to close and no emails to stop.</p>
+      </details>
+    </section>
+
+    <section class="wrap coffee" aria-labelledby="coffee-title">
+      <div class="coffee__card">
+        <div>
+          <h2 id="coffee-title">Made by a tennis fan</h2>
+          <p>No ads, no sign-ups, no tracking. Just the dates. If it's earned a spot on your phone, you can buy me a coffee to help cover hosting and the time it takes to keep the dates right.</p>
+        </div>
+        <a class="bmc" href="{{BMC_URL}}" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <p>tenniscalendar.live is an independent fan project, not affiliated with the ATP, WTA, ITF or any tournament.</p>
+      <p class="footer__links">
+        <a href="grand-slams.ics">grand-slams.ics</a>
+        <a href="atp-masters-1000.ics">atp-masters-1000.ics</a>
+        <a href="wta-1000.ics">wta-1000.ics</a>
+        <span>Dates last checked {{UPDATED}}</span>
+      </p>
+    </div>
+  </footer>
+
+  <script id="events" type="application/json">{{EVENTS_JSON}}</script>
+  <script>
+    (function () {
+      // Next-up / live-now countdown, worked out in the visitor's own time zone.
+      var events = JSON.parse(document.getElementById('events').textContent);
+      var now = new Date(); now.setHours(0, 0, 0, 0);
+      var day = 864e5;
+      var parse = function (s) { var p = s.split('-'); return new Date(+p[0], p[1] - 1, +p[2]); };
+      var fmt = function (d) { return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); };
+      var live = events.filter(function (e) { return parse(e.start) <= now && parse(e.end) >= now; });
+      var next = events.filter(function (e) { return parse(e.start) > now; })[0];
+      var pick = live[0] || next;
+      var box = document.querySelector('.nextup');
+      if (!pick) { box.hidden = true; return; }
+      var s = parse(pick.start), t = parse(pick.end);
+      box.setAttribute('data-accent', pick.accent);
+      document.getElementById('nextup-name').textContent = pick.name;
+      document.getElementById('nextup-when').textContent = pick.city + ' · ' + fmt(s) + ' – ' + fmt(t);
+      var n;
+      if (live.length) {
+        document.getElementById('nextup-label').textContent = live.length > 1 ? 'On court now (+' + (live.length - 1) + ' more)' : 'On court now';
+        n = Math.round((t - now) / day);
+        document.getElementById('nextup-unit').textContent = n === 0 ? 'final today' : (n === 1 ? 'day to the final' : 'days to the final');
+      } else {
+        n = Math.round((s - now) / day);
+        document.getElementById('nextup-unit').textContent = n === 1 ? 'day to go' : 'days to go';
+      }
+      document.getElementById('nextup-days').textContent = n === 0 ? '🏆' : n;
+    })();
+
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var url = btn.getAttribute('data-copy');
+        var input = btn.parentElement.querySelector('input');
+        var done = function () {
+          btn.textContent = 'Copied';
+          btn.classList.add('is-done');
+          setTimeout(function () { btn.textContent = 'Copy URL'; btn.classList.remove('is-done'); }, 1800);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(url).then(done, function () { input.select(); });
+        } else {
+          input.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+        }
+      });
+    });
+  </script>
+</body>
+</html>
