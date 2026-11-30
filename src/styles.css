@@ -207,18 +207,23 @@ code { font-size: 0.9em; background: var(--line); padding: 0.1em 0.35em; border-
 .tl__inner { min-width: 900px; }
 .tl__months { position: relative; height: 22px; margin-left: 150px; border-bottom: 1px solid var(--line); }
 .tl__month { position: absolute; top: 0; font-size: 0.72rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; padding-left: 4px; border-left: 1px solid var(--line); height: 100%; }
-.tl__row { --accent: var(--slam); display: flex; align-items: center; height: 48px; border-bottom: 1px dashed var(--line); }
+.tl__row { --accent: var(--slam); display: flex; align-items: center; height: 72px; border-bottom: 1px dashed var(--line); }
 .tl__row:last-child { border-bottom: 0; }
 .tl__label { width: 150px; flex: none; font-weight: 600; font-size: 0.85rem; color: var(--accent); }
-.tl__track { position: relative; flex: 1; height: 26px; }
+.tl__track { position: relative; flex: 1; height: 10px; }
 .tl__bar {
-  position: absolute; top: 0; height: 100%; border-radius: 6px; background: var(--accent);
-  display: grid; place-items: center; cursor: default; box-shadow: 0 0 0 1.5px var(--surface); transition: transform 0.12s ease;
+  position: absolute; top: 0; height: 100%; border-radius: 999px; background: var(--accent);
+  box-shadow: 0 0 0 2px var(--surface); cursor: default;
 }
-.tl__bar:hover { transform: scaleY(1.15); }
-.tl__code { font-size: 0.6rem; font-weight: 700; color: #fff; letter-spacing: 0.02em; white-space: nowrap; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tl__code { color: #0f1a13; } }
-:root[data-theme="dark"] .tl__code { color: #0f1a13; }
+.tl__code {
+  position: absolute; left: 50%; transform: translateX(-50%);
+  font-size: 0.66rem; font-weight: 700; letter-spacing: 0.03em; white-space: nowrap; color: var(--accent);
+  transition: color 0.12s ease;
+}
+.tl__bar--up .tl__code { bottom: calc(100% + 5px); }
+.tl__bar--down .tl__code { top: calc(100% + 5px); }
+.tl__bar:hover { filter: brightness(1.15); }
+.tl__bar:hover .tl__code { color: var(--ink); }
 .note { margin-top: 16px; color: var(--muted); font-size: 0.88rem; }
 
 /* Manual setup */

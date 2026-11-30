@@ -192,15 +192,14 @@ def render_timeline(cals: list) -> str:
     rows = []
     for cal in cals:
         bars = []
-        for ev in sorted(cal["events"], key=lambda x: x["start"]):
+        for i, ev in enumerate(sorted(cal["events"], key=lambda x: x["start"])):
             s, t = date.fromisoformat(ev["start"]), date.fromisoformat(ev["end"])
             left, width = pct(s), max(pct(t + timedelta(days=1)) - pct(s), 0.6)
             label = f"{ev['city'] if cal.get('label') else ev['name']}, {fmt_range(ev['start'], ev['end'])}"
             bars.append(
-                f'<span class="tl__bar" style="left:{left:.3f}%;width:{width:.3f}%" '
-                f'title="{e(label)}">'
-                + (f'<span class="tl__code">{e(ev["short"])}</span>' if width >= 3 else "")
-                + "</span>"
+                f'<span class="tl__bar tl__bar--{"up" if i % 2 == 0 else "down"}" '
+                f'style="left:{left:.3f}%;width:{width:.3f}%" title="{e(label)}">'
+                f'<span class="tl__code">{e(ev["short"])}</span></span>'
             )
         rows.append(
             f'<div class="tl__row" data-accent="{e(cal["accent"])}">'
