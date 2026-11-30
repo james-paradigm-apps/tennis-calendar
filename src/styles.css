@@ -236,6 +236,13 @@ code { font-size: 0.9em; background: var(--line); padding: 0.1em 0.35em; border-
 .app li + li { margin-top: 6px; }
 .app b { color: var(--ink); font-weight: 600; }
 
+/* Season switcher */
+.season-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
+.season-tabs { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+.season-tab { border: 0; background: transparent; color: var(--muted); font: 600 0.92rem var(--sans); padding: 8px 18px; border-radius: 999px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.season-tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+.season[hidden] { display: none; }
+
 /* Per-tour accent: last in the file so it wins over component defaults */
 [data-accent="slam"] { --accent: var(--slam); }
 [data-accent="atp"] { --accent: var(--atp); }

@@ -51,18 +51,20 @@
 
     <section class="wrap" id="feeds" aria-labelledby="feeds-title">
       <h2 id="feeds-title" class="section-title">Three feeds. Take one or all.</h2>
-      <p class="section-sub">Each feed shows up as its own calendar, so you can give it a colour or switch it off without touching the others. {{TOTAL}} tournaments across the 2027 season.</p>
+      <p class="section-sub">Each feed shows up as its own calendar, so you can give it a colour or switch it off without touching the others. Covers the {{YEARS}} seasons.</p>
       <div class="cards">{{CARDS}}
       </div>
     </section>
 
     <section class="wrap" id="season" aria-labelledby="season-title">
-      <h2 id="season-title" class="section-title">2027 at a glance</h2>
-      <p class="section-sub">From the Australian summer to the indoor swing in Paris. Hover over a bar to see the dates.</p>
-      {{TIMELINE}}
-      <div class="schedules">{{SCHEDULES}}
+      <div class="season-head">
+        <div>
+          <h2 id="season-title" class="section-title">The season at a glance</h2>
+          <p class="section-sub">From the Australian summer to the indoor swing in Paris. Hover over a bar to see the dates.</p>
+        </div>
+        <div class="season-tabs" role="tablist" aria-label="Season">{{SEASON_TABS}}</div>
       </div>
-      <p class="note"><span class="tag tag--prov">TBC</span> These dates come from the tours' provisional schedules. If they change, subscribers get the update automatically.</p>
+      {{SEASONS}}
     </section>
 
     <section class="wrap" id="setup" aria-labelledby="setup-title">
@@ -180,6 +182,16 @@
       }
       document.getElementById('nextup-days').textContent = n === 0 ? '🏆' : n;
     })();
+
+    document.querySelectorAll('.season-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        document.querySelectorAll('.season-tab').forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+          document.getElementById('season-' + t.getAttribute('data-year')).hidden = !on;
+        });
+      });
+    });
 
     document.querySelectorAll('[data-copy]').forEach(function (btn) {
       btn.addEventListener('click', function () {

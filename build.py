@@ -129,15 +129,15 @@ def subscribe_links(cal: dict, domain: str) -> dict:
 
 def render_card(cal: dict, domain: str) -> str:
     links = subscribe_links(cal, domain)
-    events = sorted(cal["events"], key=lambda x: x["start"])
-    year = events[0]["start"][:4]
-    n = len(events)
+    years = sorted({ev["start"][:4] for ev in cal["events"]})
+    n = max(sum(ev["start"][:4] == y for ev in cal["events"]) for y in years)
+    span = years[0] if len(years) == 1 else f"{years[0]}–{years[-1]}"
     return f"""
       <article class="cal-card" data-accent="{e(cal['accent'])}" id="{e(cal['id'])}">
         <div class="cal-card__head">
           <p class="eyebrow">{e(cal['tagline'])}</p>
           <h3>{e(cal['name'])}</h3>
-          <p class="cal-card__meta">{n} tournaments · {year} season</p>
+          <p class="cal-card__meta">{n} tournaments a season · {span}</p>
           <p class="cal-card__desc">{e(cal['description'])}</p>
         </div>
         <div class="cal-card__actions">
@@ -152,9 +152,13 @@ def render_card(cal: dict, domain: str) -> str:
       </article>"""
 
 
-def render_schedule(cal: dict) -> str:
+def in_year(cal: dict, year: int) -> list:
+    return sorted((ev for ev in cal["events"] if ev["start"].startswith(str(year))), key=lambda x: x["start"])
+
+
+def render_schedule(cal: dict, year: int) -> str:
     rows = []
-    for ev in sorted(cal["events"], key=lambda x: x["start"]):
+    for ev in in_year(cal, year):
         # Slams are known by name; 1000-level events are better known by city.
         primary, secondary = (ev["city"], ev["name"]) if cal.get("label") else (ev["name"], ev["city"])
         prov = "" if ev.get("status") == "confirmed" else '<span class="tag tag--prov" title="Provisional dates">TBC</span>'
@@ -171,16 +175,15 @@ def render_schedule(cal: dict) -> str:
             </span>
           </li>""")
     return f"""
-      <section class="schedule" data-accent="{e(cal['accent'])}" aria-labelledby="sch-{e(cal['id'])}">
-        <h3 id="sch-{e(cal['id'])}">{e(cal['name'])}</h3>
+      <section class="schedule" data-accent="{e(cal['accent'])}" aria-labelledby="sch-{e(cal['id'])}-{year}">
+        <h3 id="sch-{e(cal['id'])}-{year}">{e(cal['name'])}</h3>
         <ol class="event-list">{''.join(rows)}
         </ol>
       </section>"""
 
 
-def render_timeline(cals: list) -> str:
+def render_timeline(cals: list, year: int) -> str:
     """A Jan–Dec strip per calendar, with one bar per tournament."""
-    year = int(min(ev["start"] for c in cals for ev in c["events"])[:4])
     y0 = date(year, 1, 1)
     days = (date(year + 1, 1, 1) - y0).days
     pct = lambda d: (d - y0).days / days * 100
@@ -192,7 +195,7 @@ def render_timeline(cals: list) -> str:
     rows = []
     for cal in cals:
         bars = []
-        for i, ev in enumerate(sorted(cal["events"], key=lambda x: x["start"])):
+        for i, ev in enumerate(in_year(cal, year)):
             s, t = date.fromisoformat(ev["start"]), date.fromisoformat(ev["end"])
             left, width = pct(s), max(pct(t + timedelta(days=1)) - pct(s), 0.6)
             label = f"{ev['city'] if cal.get('label') else ev['name']}, {fmt_range(ev['start'], ev['end'])}"
@@ -213,6 +216,27 @@ def render_timeline(cals: list) -> str:
           {''.join(rows)}
         </div>
       </div>"""
+
+
+def render_seasons(cals: list, years: list, current: int) -> tuple[str, str]:
+    tabs, panels = [], []
+    for y in years:
+        on = y == current
+        tabs.append(
+            f'<button type="button" class="season-tab" role="tab" id="tab-{y}" aria-controls="season-{y}" '
+            f'aria-selected="{"true" if on else "false"}" data-year="{y}">{y}</button>'
+        )
+        provisional = any(ev.get("status") != "confirmed" for c in cals for ev in in_year(c, y))
+        note = (
+            '<p class="note"><span class="tag tag--prov">TBC</span> These dates come from the tours\' provisional '
+            "schedules. If they change, subscribers get the update automatically.</p>"
+            if provisional else ""
+        )
+        panels.append(
+            f'<div class="season" role="tabpanel" id="season-{y}" aria-labelledby="tab-{y}"{"" if on else " hidden"}>'
+            f'{render_timeline(cals, y)}<div class="schedules">{"".join(render_schedule(c, y) for c in cals)}</div>{note}</div>'
+        )
+    return "".join(tabs), "".join(panels)
 
 
 def events_json(cals: list) -> str:
@@ -249,11 +273,17 @@ def main() -> None:
         (OUT / f"{cal['id']}.ics").write_bytes(build_ics(cal, site, stamp).encode("utf-8"))
 
     total = sum(len(c["events"]) for c in cals)
+    years = sorted({int(ev["start"][:4]) for c in cals for ev in c["events"]})
+    today = date.today().isoformat()
+    upcoming = [ev["start"] for c in cals for ev in c["events"] if ev["end"] >= today]
+    current = int(min(upcoming)[:4]) if upcoming else years[-1]  # season shown first
+    tabs, seasons = render_seasons(cals, years, current)
     page = (SRC / "index.template.html").read_text(encoding="utf-8")
     page = (
         page.replace("{{CARDS}}", "".join(render_card(c, site["domain"]) for c in cals))
-        .replace("{{SCHEDULES}}", "".join(render_schedule(c) for c in cals))
-        .replace("{{TIMELINE}}", render_timeline(cals))
+        .replace("{{SEASON_TABS}}", tabs)
+        .replace("{{SEASONS}}", seasons)
+        .replace("{{YEARS}}", f"{years[0]} and {years[-1]}" if len(years) > 1 else str(years[0]))
         .replace("{{EVENTS_JSON}}", events_json(cals))
         .replace("{{TOTAL}}", str(total))
         .replace("{{BMC_URL}}", e(site["buy_me_a_coffee_url"]))
